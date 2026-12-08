@@ -2,34 +2,87 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اپ من</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HASAN | باشگاه آسمان</title>
 <style>
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #1a1a2e, #16213e);
-    color: #fff;
-    font-family: Tahoma, sans-serif;
-    text-align: center;
-  }
-  .box {
-    padding: 40px 30px;
-    border-radius: 20px;
-    background: rgba(255,255,255,.08);
-    backdrop-filter: blur(10px);
-  }
-  h1 { margin: 0 0 10px; font-size: 22px; }
-  p { margin: 0; opacity: .75; font-size: 14px; }
+*{box-sizing:border-box}
+body{margin:0;background:#080d0a;color:white;font-family:tahoma,Arial}
+header{padding:28px 20px;text-align:center;background:linear-gradient(140deg,#102c1b,#080d0a)}
+.logo{font-size:35px;font-weight:bold;letter-spacing:5px;color:#63f58b}
+header p{color:#a8b8ad;font-size:13px}
+main{max-width:500px;margin:auto;padding:20px}
+h2{color:#63f58b;font-size:19px}
+.card{background:#121c16;border:1px solid #254532;border-radius:16px;padding:20px;margin:14px 0}
+button{width:100%;padding:17px;margin:8px 0;border:1px solid #36794c;border-radius:12px;background:#14271b;color:white;font-size:15px;font-family:inherit;cursor:pointer}
+button:active{background:#245d36}
+.green{color:#63f58b}
+.page{display:none}
+.page.active{display:block}
+.back{background:#26352b}
+.note{padding:15px;background:#1a2c20;border-radius:10px;margin:12px 0;border-right:4px solid #63f58b}
+.photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid #63f58b;display:block;margin:15px auto}
+footer{text-align:center;color:#718078;font-size:11px;padding:25px}
 </style>
 </head>
 <body>
-  <div class="box">
-    <h1>✅ اپلیکیشن آماده‌ست!</h1>
-    <p>این صفحه از GitHub Pages سرو می‌شه</p>
-  </div>
+
+<header>
+ <div class="logo">HASAN</div>
+ <p>باشگاه فوتبال آسمان اندیشه</p>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="card">
+  <h2>به اپلیکیشن حسن خوش آمدید</h2>
+  <p>همراه تیم باش، پیشرفت کن و حرفه‌ای‌تر بازی کن.</p>
+ </div>
+ <button onclick="showPage('tactics')">⚽ دریافت تاکتیک‌های فوتبالی از حسن</button>
+ <button onclick="contact()">📞 ارتباط با حسن</button>
+ <button onclick="showPage('analysis')">🎯 اتاق آنالیز حسن</button>
+ <button onclick="showPage('pool')">🏊 استخر جمعه‌ها با حسن</button>
+</section>
+
+<section id="tactics" class="page">
+ <h2>تاکتیک‌های فوتبالی</h2>
+ <div class="card">تاکتیک‌های جدید حسن در این قسمت قرار می‌گیرند.</div>
+ <button class="back" onclick="showPage('home')">بازگشت</button>
+</section>
+
+<section id="analysis" class="page">
+ <h2>اتاق آنالیز حسن</h2>
+ <div class="card">
+  <img class="photo" src="hasan.jpg" alt="عکس حسن"
+  onerror="this.style.display='none'">
+  <h2 style="text-align:center">نکات مهم حسن</h2>
+  <div class="note">با پای دور کنترل کن</div>
+  <div class="note">۳ ۶ ۹ رو رعایت کن</div>
+  <div class="note">نظمت رو درست کن</div>
+  <div class="note">بی‌نظمی‌های باشگاه‌های دیگه رو بذار کنار</div>
+ </div>
+ <button class="back" onclick="showPage('home')">بازگشت</button>
+</section>
+
+<section id="pool" class="page">
+ <h2>استخر جمعه‌ها با حسن</h2>
+ <div class="card">
+  <p>برنامه استخر جمعه‌ها</p>
+  <p class="green">اطلاعات برنامه به‌زودی اعلام می‌شود.</p>
+ </div>
+ <button class="back" onclick="showPage('home')">بازگشت</button>
+</section>
+<footer>HASAN | ASMAN FOOTBALL CLUB</footer>
+</main>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+function contact(){
+ window.open('https://t.me/KianJXi','_blank');
+}
+</script>
 </body>
 </html>
